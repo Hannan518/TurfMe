@@ -1,0 +1,19 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  color-scheme: dark;
+  --background: #141316;
+  --surface: #1a1a1a;
+  --surface-raised: #222426;
+  --green: #3ba862;
+  --green-bright: #4bc77b;
+  --text: #fff;
+  --muted: #a3a2ac;
+  --subtle: #87868f;
+  --line: #29292d;
+  --font: "Plus Jakarta Sans", "Trebuchet MS", sans-serif;
+  --radius: 8px;
+  --content-width: 1280px;
+  --gutter: clamp(20px, 4vw, 64px);
+  --header-height: 88px;
+}

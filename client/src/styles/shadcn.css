@@ -1,0 +1,116 @@
+/* Tailwind utilities without Preflight: preserve the existing site's CSS reset. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "tw-animate-css";
+@source "../";
+
+@keyframes sheet-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sheet-overlay-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sheet-out {
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: #080b0b99;
+  backdrop-filter: blur(7px);
+  animation: sheet-overlay-in 240ms ease-out;
+}
+.sheet-overlay[data-state="closed"] {
+  animation: sheet-overlay-out 200ms ease-in;
+}
+.sheet-content {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 81;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: min(400px, calc(100% - 24px));
+  height: 100dvh;
+  overflow-y: auto;
+  background: #141a17f5;
+  border-left: 1px solid #ffffff1c;
+  padding: 36px 28px;
+  box-shadow: -20px 0 80px #0004;
+  animation: sheet-in 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sheet-content[data-state="closed"] {
+  animation: sheet-out 220ms ease-in;
+}
+.sheet-close {
+  position: absolute;
+  right: 20px;
+  top: 24px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: white;
+  background: #ffffff06;
+}
+.sheet-title {
+  font-size: 25px;
+  margin: 12px 0;
+}
+.sheet-description {
+  color: var(--muted);
+  font-size: 13px;
+  padding-right: 28px;
+}
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+}
+.mobile-nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 0;
+  border-bottom: 1px solid #ffffff12;
+  font-size: 19px;
+}
+.mobile-nav a span {
+  font-size: 11px;
+  color: var(--green-bright);
+}
+.mobile-nav a[aria-current="page"] {
+  color: var(--green-bright);
+}
+.sheet-footer {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+}
+.sheet-footer small {
+  color: var(--muted);
+  font-size: 11px;
+}

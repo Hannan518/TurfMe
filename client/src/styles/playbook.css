@@ -1,0 +1,670 @@
+.playbook-section {
+  padding-block: clamp(64px, 9vw, 128px);
+  background:
+    radial-gradient(ellipse at 85% 50%, #1d2c242e, transparent 60%),
+    var(--background);
+}
+.playbook-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--green-bright);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.playbook-intro .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  margin-bottom: 12px;
+}
+.playbook-intro h2 {
+  font-size: clamp(32px, 3.8vw, 54px);
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  font-weight: 800;
+}
+.playbook-intro h2 span {
+  color: var(--green-bright);
+}
+.playbook-intro > p {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 360px;
+  line-height: 1.8;
+  padding-bottom: 5px;
+}
+.playbook {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 96px);
+}
+.journey-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.journey-step {
+  position: relative;
+  display: flex;
+  align-items: start;
+  gap: 24px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-top: 1px solid #ffffff14;
+  color: var(--muted);
+  padding: 16px 8px 16px 0;
+  transition: color 220ms ease;
+}
+.journey-step:last-child {
+  border-bottom: 1px solid #ffffff14;
+}
+.journey-step::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 350ms ease;
+}
+.journey-step[data-state="active"]::before {
+  transform: scaleX(1);
+}
+.journey-number {
+  font-size: 17px;
+  line-height: 1.8;
+  font-weight: 500;
+  color: #707874;
+  transition: color 220ms ease;
+}
+.journey-words {
+  display: grid;
+  gap: 9px;
+  width: 100%;
+}
+.journey-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+  line-height: 1.3;
+}
+.journey-title svg {
+  opacity: 0.25;
+  transform: translate(-5px, 5px);
+  transition:
+    opacity 220ms,
+    transform 220ms;
+}
+.journey-description {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.8;
+  max-width: 32ch;
+}
+.journey-step[data-state="active"] .journey-number {
+  color: var(--green-bright);
+}
+.journey-step[data-state="active"] .journey-title {
+  color: white;
+}
+.journey-step[data-state="active"] .journey-title svg {
+  color: var(--green-bright);
+  opacity: 1;
+  transform: none;
+}
+.journey-step:hover {
+  color: white;
+}
+.playbook-explore {
+  margin-top: 20px;
+}
+.playbook-stage {
+  min-width: 0;
+  border: 1px solid #ffffff14;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #212a24, #1a1d1b 52%, #181a19);
+  box-shadow:
+    0 24px 70px #0002,
+    inset 0 1px 0 #ffffff06;
+  overflow: hidden;
+}
+.preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 26px;
+  border-bottom: 1px solid #ffffff0f;
+}
+.preview-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #c3d1c7;
+}
+.preview-label {
+  font-size: 9px;
+  color: #a1b0a6;
+}
+.playbook-panel {
+  padding: clamp(24px, 2.5vw, 30px);
+  min-height: 480px;
+  outline-offset: -5px;
+}
+.playbook-panel[data-state="active"] {
+  animation: playbook-enter 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.playbook-panel[hidden] {
+  display: none;
+}
+@keyframes playbook-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.preview-kicker {
+  color: #9cac9f;
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+.preview-heading h3 {
+  font-size: clamp(24px, 2.5vw, 30px);
+  line-height: 1.22;
+  font-weight: 600;
+  letter-spacing: -1.2px;
+  margin-top: 10px;
+}
+.preview-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 26px 0 16px;
+}
+.preview-filters label {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.preview-filters svg {
+  position: absolute;
+  left: 11px;
+  color: #a2b7a9;
+  pointer-events: none;
+}
+.preview-filters select {
+  border-color: #ffffff1a;
+  background: #111713;
+  font-size: 11px;
+  padding-left: 33px;
+}
+.preview-venue {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 18px;
+  padding: 14px;
+  background: #10181366;
+  border: 1px solid #ffffff10;
+  border-radius: 9px;
+}
+.preview-venue img {
+  width: 110px;
+  height: 134px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.preview-venue-copy {
+  padding-top: 4px;
+  min-width: 0;
+}
+.preview-sport {
+  color: #92cda7;
+  font-size: 9px;
+}
+.preview-venue h4 {
+  margin: 8px 0 12px;
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: -0.4px;
+}
+.preview-venue-price {
+  display: block;
+  color: #a0aba4;
+  font-size: 10px;
+}
+.preview-venue-price strong {
+  color: white;
+  font-size: 12px;
+}
+.preview-text-action {
+  background: none;
+  border: none;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #83d7a2;
+  font-size: 10px;
+}
+.preview-footnote {
+  display: block;
+  font-size: 10px;
+  line-height: 1.7;
+  color: #a4b0a8;
+  margin-top: 16px;
+}
+.preview-empty {
+  display: grid;
+  place-items: center;
+  min-height: 164px;
+  color: var(--muted);
+  gap: 10px;
+  font-size: 12px;
+  text-align: center;
+}
+.preview-session {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #ffffff12;
+}
+.session-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: #81d69f;
+  background: #3ba86215;
+  border: 1px solid #3ba86230;
+  border-radius: 8px;
+}
+.preview-session strong {
+  display: block;
+  font-size: 13px;
+}
+.preview-session div > span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 3px;
+}
+.pkt-label {
+  margin-left: auto;
+  font-size: 9px;
+  color: #a5b1a9;
+}
+.slot-caption {
+  font-size: 11px;
+  color: #b4c0b8;
+  margin-top: 16px;
+}
+.preview-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 16px;
+}
+.preview-slots button {
+  padding: 12px 4px;
+  background: #111813;
+  border: 1px solid #ffffff18;
+  color: #cad3cd;
+  border-radius: 6px;
+  font-size: 10px;
+  transition:
+    background 180ms,
+    border-color 180ms;
+}
+.preview-slots button.selected {
+  background: #3ba86225;
+  color: #bcf4cf;
+  border-color: var(--green);
+}
+.preview-slots button small {
+  display: block;
+  margin-top: 4px;
+  font-size: 8px;
+  color: #a6b4ab;
+}
+.preview-total {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.preview-total > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: #b1bfb6;
+}
+.preview-total > strong {
+  font-size: 18px;
+}
+.playbook-panel > .button {
+  width: 100%;
+}
+.match-ticket {
+  position: relative;
+  background: #eef3ec;
+  color: #17271c;
+  border-radius: 8px;
+  margin-top: 24px;
+  padding: 20px 22px;
+}
+.ticket-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #346146;
+}
+.ticket-top span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.match-ticket h4 {
+  margin: 18px 0 6px;
+  font-size: 18px;
+  letter-spacing: -0.5px;
+}
+.match-ticket p {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: #57675c;
+}
+.ticket-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 12px;
+  margin-top: 22px;
+}
+.ticket-details small {
+  display: block;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #596e60;
+  margin-bottom: 5px;
+}
+.ticket-details strong {
+  font-size: 12px;
+}
+.ticket-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px dashed #a9b7ab;
+  margin-top: 22px;
+  padding-top: 16px;
+}
+.ticket-bottom > span:last-child {
+  font-size: 8px;
+  text-align: right;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+.ticket-barcode {
+  display: block;
+  width: 110px;
+  height: 26px;
+  background: repeating-linear-gradient(
+    90deg,
+    #1a3423 0 2px,
+    transparent 2px 4px,
+    #1a3423 4px 5px,
+    transparent 5px 8px
+  );
+}
+@media (max-width: 900px) {
+  .playbook-intro {
+    align-items: start;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .playbook-intro > p {
+    max-width: 48ch;
+  }
+  .playbook {
+    gap: 28px;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+  .journey-step {
+    gap: 14px;
+  }
+  .journey-description {
+    font-size: 11px;
+  }
+  .preview-toolbar {
+    padding: 16px 20px;
+  }
+}
+@media (max-width: 760px) {
+  .playbook-section {
+    padding-block: 64px;
+  }
+  .playbook-intro {
+    margin-bottom: 32px;
+  }
+  .playbook-intro h2 {
+    font-size: clamp(36px, 8vw, 50px);
+  }
+  .playbook-intro > p {
+    font-size: 13px;
+  }
+  .playbook {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .journey-list {
+    flex-direction: row;
+  }
+  .journey-step {
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    padding: 17px 6px;
+    gap: 9px;
+    border-bottom: 1px solid #ffffff14;
+  }
+  .journey-step:last-child {
+    border-bottom: 1px solid #ffffff14;
+  }
+  .journey-number {
+    font-size: 10px;
+  }
+  .journey-title {
+    font-size: 16px;
+    letter-spacing: -0.4px;
+  }
+  .journey-title svg,
+  .journey-description {
+    display: none;
+  }
+  .playbook-explore {
+    display: none;
+  }
+  .playbook-panel {
+    min-height: 560px;
+    padding: 24px 20px;
+  }
+  .preview-heading h3 {
+    font-size: 28px;
+  }
+  .preview-venue {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+  .preview-venue img {
+    width: 80px;
+    height: 140px;
+  }
+  .preview-toolbar {
+    flex-wrap: wrap;
+    padding: 15px 20px;
+    gap: 6px;
+  }
+  .preview-venue h4 {
+    font-size: 14px;
+  }
+  .preview-slots {
+    gap: 5px;
+  }
+  .preview-slots button {
+    font-size: 9px;
+  }
+  .match-ticket {
+    padding: 18px;
+  }
+}
+
+@media (min-width: 761px) and (min-height: 600px) {
+  .playbook-section {
+    display: grid;
+    align-items: center;
+    padding-block: calc(var(--header-height) + 16px) 16px;
+  }
+  .playbook-panel {
+    /* Keep all three previews steady as tabs change, within the viewport. */
+    min-height: clamp(400px, calc(100svh - var(--header-height) - 74px), 560px);
+  }
+}
+
+/* Laptop windows need tighter spacing, rather than clipped card content. */
+@media (min-width: 761px) and (min-height: 600px) and (max-height: 800px) {
+  .playbook {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(24px, 4vw, 56px);
+  }
+  .playbook-intro {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .playbook-intro h2 {
+    font-size: clamp(32px, 3.6vw, 46px);
+  }
+  .playbook-intro > p {
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 0;
+  }
+  .journey-step {
+    padding-block: 9px;
+    gap: 16px;
+  }
+  .journey-title {
+    font-size: 20px;
+  }
+  .journey-words {
+    gap: 4px;
+  }
+  .journey-description {
+    font-size: 11px;
+    line-height: 1.55;
+  }
+  .playbook-explore {
+    margin-top: 16px;
+  }
+  .preview-toolbar {
+    padding: 10px 16px;
+  }
+  .playbook-panel {
+    padding: 16px;
+  }
+  .preview-heading h3 {
+    font-size: 24px;
+    margin-top: 6px;
+  }
+  .preview-filters {
+    margin-block: 16px 12px;
+  }
+  .preview-venue {
+    grid-template-columns: 90px minmax(0, 1fr);
+    padding: 12px;
+    gap: 12px;
+  }
+  .preview-venue img {
+    width: 90px;
+    height: 110px;
+  }
+  .preview-session {
+    margin-top: 12px;
+    padding-bottom: 10px;
+  }
+  .slot-caption {
+    margin-top: 12px;
+  }
+  .preview-slots {
+    margin-block: 8px 12px;
+  }
+  .preview-slots button {
+    padding-block: 10px;
+    min-height: 44px;
+  }
+  .preview-total {
+    margin-bottom: 12px;
+  }
+  .preview-footnote {
+    margin-top: 12px;
+  }
+  .match-ticket {
+    margin-top: 16px;
+    padding: 14px 16px;
+  }
+  .match-ticket h4 {
+    margin-top: 10px;
+    font-size: 16px;
+  }
+  .ticket-details {
+    margin-top: 14px;
+    gap: 10px 12px;
+  }
+  .ticket-details small {
+    margin-bottom: 3px;
+  }
+  .ticket-bottom {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+  .ticket-barcode {
+    height: 20px;
+  }
+}

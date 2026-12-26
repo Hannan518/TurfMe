@@ -1,0 +1,182 @@
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(26px, 5vw, 84px);
+  align-items: start;
+}
+.venue-intro {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.venue-intro img {
+  width: 100%;
+  aspect-ratio: 2/1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.venue-intro h1,
+.workspace h1 {
+  font-size: clamp(32px, 4vw, 54px);
+  overflow-wrap: anywhere;
+}
+.venue-intro p,
+.record p,
+.empty-record {
+  color: var(--muted);
+}
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
+  gap: 9px;
+}
+.slot-grid button,
+.workspace-tabs button {
+  background: var(--background);
+  border: 1px solid #414147;
+  border-radius: 7px;
+  padding: 12px;
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+}
+.slot-grid small {
+  display: block;
+  color: #c2c4c6;
+  font-weight: 400;
+  font-size: 11px;
+  margin-top: 3px;
+}
+.slot-grid button:hover,
+.workspace-tabs button:hover {
+  border-color: var(--green);
+}
+.slot-grid [aria-pressed="true"],
+.workspace-tabs [aria-pressed="true"] {
+  border-color: var(--green-bright);
+  color: #87eaa9;
+  background: #1b3929;
+}
+.workspace,
+.records {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+.workspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+.workspace-bar,
+.record,
+.summary-line,
+.row-actions,
+.workspace-tabs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.workspace-tabs,
+.row-actions {
+  justify-content: flex-start;
+  gap: 10px;
+}
+.workspace-tabs {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.workspace h2 {
+  font-size: 24px;
+  margin-top: 10px;
+}
+.workspace .eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.record,
+.empty-record,
+.workspace details {
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.record h3 {
+  font-size: 17px;
+  margin-bottom: 9px;
+}
+.record form {
+  max-width: 100%;
+}
+.record input {
+  margin-top: 6px;
+}
+.workspace summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--green-bright);
+}
+.workspace details[open] summary {
+  margin-bottom: 22px;
+}
+.summary-line {
+  padding-top: 18px;
+  border-top: 1px solid #37383c;
+  font-size: 13px;
+}
+.summary-line strong {
+  color: var(--green-bright);
+  font-size: 20px;
+}
+.workspace [role="status"] {
+  color: var(--green-bright);
+}
+.form-panel p[role="alert"],
+.workspace [role="alert"] {
+  color: #ffb4a3;
+  font-size: 14px;
+  margin: 0;
+}
+.booking-layout .form-panel > p {
+  font-size: 13px;
+}
+.booking-layout .form-panel,
+.booking-layout label,
+.booking-layout .form-row > * {
+  min-width: 0;
+}
+.booking-layout input,
+.booking-layout select {
+  min-width: 0;
+  color-scheme: dark;
+}
+@media (max-width: 850px) {
+  .booking-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .booking-layout .form-panel {
+    padding: 20px;
+  }
+  .venue-intro img {
+    max-height: 240px;
+  }
+}
+@media (max-width: 520px) {
+  .record .form-row,
+  .booking-layout .form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workspace .record,
+  .workspace details,
+  .workspace .form-panel {
+    padding: 16px;
+  }
+  .workspace-tabs button {
+    font-size: 12px;
+    padding: 10px;
+  }
+}
